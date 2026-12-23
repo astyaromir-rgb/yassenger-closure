@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>YaSsenger — скоро закрытие · помощь нужна сейчас</title>
+  <meta name="description" content="YaSsenger может закрыться в ближайшие 2–3 месяца из-за нехватки средств на сервер. Поддержите проект добровольным переводом." />
+  <meta name="author" content="Астахов Яромир (Yarik Projects)" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <span class="logo" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/>
+          <path d="m21.854 2.147-10.94 10.939"/>
+        </svg>
+      </span>
+      <span>
+        <span class="top-name">YaSsenger</span><br />
+        <span class="top-sub">Yarik Projects</span>
+      </span>
+    </header>
+
+    <main>
+      <span class="badge"><span class="dot" aria-hidden="true"></span>важно · срочно</span>
+
+      <h1>Мессенджер может <span class="accent">закрыться</span> уже через 2–3 месяца</h1>
+
+      <p class="lead">Сообщение от создателя YaSsenger — Астахова Яромира. Поддержка проекта теперь нужна всем, кто пользуется мессенджером.</p>
+
+      <div class="card card--message">
+        <blockquote class="quote">
+          <p>Привет! Мне нужна ТВОЯ помощь (да-да, именно твоя!) у меня заканчиваются деньги на сервер. Из-за этого мессенджер может закрыться в ближайшие 2-3 месяца :(</p>
+          <p>Но у меня есть и хорошая новость! Ты можешь помочь мне предотвратить закрытие мессенджера!</p>
+          <p>Поддержите проект добровольным переводом — любая сумма от 1 до 1000 рублей.</p>
+          <p class="sign">— С любовью, Ярик</p>
+        </blockquote>
+
+        <div class="donate">
+          <div class="donate-title">Как поддержать</div>
+          <div class="methods">
+            <div class="method">
+              <span class="method-label">Сбер · по телефону</span>
+              <span class="method-value" id="phone-value">+7 901 312 14 04</span>
+              <button class="copy-btn" type="button" data-copy="+79013121404" data-label="телефон">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                Копировать
+              </button>
+            </div>
+            <div class="method">
+              <span class="method-label">Карта Сбера</span>
+              <span class="method-value" id="card-value">2202 2062 1920 5551</span>
+              <button class="copy-btn" type="button" data-copy="2202206219205551" data-label="номер карты">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                Копировать
+              </button>
+            </div>
+          </div>
+          <p class="note">Минимальная сумма может отличаться от комиссии вашего банка.</p>
+        </div>
+      </div>
+    </main>
+
+    <footer class="foot">
+      <span>YaSsenger · Yarik Projects</span>
+      <span>Спасибо за поддержку</span>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      var toast = document.getElementById("toast");
+      var toastTimer;
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toast.classList.remove("show"); }, 2200);
+      }
+      function copyText(text, label) {
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(function () { showToast("Скопировано: " + label); }, function () { fallbackCopy(text, label); });
+        } else {
+          fallbackCopy(text, label);
+        }
+      }
+      function fallbackCopy(text, label) {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); showToast("Скопировано: " + label); }
+        catch (e) { showToast("Не удалось скопировать"); }
+        document.body.removeChild(ta);
+      }
+      document.querySelectorAll(".copy-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          copyText(btn.getAttribute("data-copy"), btn.getAttribute("data-label"));
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
